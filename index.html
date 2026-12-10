@@ -1,86 +1,535 @@
-﻿<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ban Chỉ huy Quân sự phường Đồ Sơn</title><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#063d29;color:white;min-height:100dvh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:center;gap:22px;padding:10px 3%;background:linear-gradient(120deg,#002c1d,#08603b,#00321f);border-bottom:3px solid #f5d16b;box-shadow:0 3px 15px #0006;z-index:2}header img{width:clamp(55px,7vw,100px);height:auto}header div{text-align:center}h1{font-size:clamp(19px,2.65vw,43px);margin:0;color:#ffe39a;text-shadow:0 2px 3px #000;font-weight:900}header p{margin:7px 0 0;font-size:clamp(11px,1.4vw,23px);font-weight:bold}main{position:relative;flex:1;min-height:580px;background:url('background.webp') center top/100% 100% no-repeat;display:flex;align-items:flex-end;padding:clamp(240px,25vw,420px) 8.5% 5%;}.motto{position:absolute;right:10%;top:6%;color:#a50000;font-size:clamp(18px,2.3vw,37px);font-weight:bold;font-style:italic;text-align:center;text-shadow:1px 2px 3px white;line-height:1.3}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}.card{--tone:#08752c;--img:url('chinhsach.webp');position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:white;padding:49px 12px 15px;min-height:245px;border:3px solid #ffe49a;border-radius:25px;background:var(--img) center/cover;box-shadow:0 0 0 1px #d6a335,0 0 16px #ffcf53,0 8px 18px #0006,inset 0 0 15px #fff4;transition:transform .2s,box-shadow .2s}.blue{--tone:#075bb5;--img:url('lichhen.webp')}.orange{--tone:#c57604;--img:url('tutuong.webp')}.red{--tone:#c01522;--img:url('gopy.webp')}.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 0 25px #fff0a0,0 12px 25px #0008;outline:2px solid white}.symbol{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:clamp(64px,7vw,105px);aspect-ratio:1;border:3px solid #ffe6a0;border-radius:50%;background:radial-gradient(circle at 35% 15%,#ffffff66,transparent 65%),var(--tone);display:grid;place-items:center;box-shadow:0 0 14px #ffdf73,inset 0 0 10px #fff5;color:#ffe7a0}.symbol svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card h2{font-size:clamp(16px,1.65vw,27px);line-height:1.2;margin:8px 0 10px;text-transform:uppercase;text-shadow:0 2px 4px #0009}.card p{font-size:clamp(13px,1.25vw,20px);line-height:1.4;margin:0 0 15px;text-shadow:0 1px 3px #000}.action{margin-top:auto;border:2px solid #ffe39a;border-radius:40px;background:linear-gradient(#ffffff25,#0004);padding:9px 12px;width:94%;font-weight:bold;box-shadow:0 0 9px #ffe39a88;font-size:clamp(13px,1.25vw,19px)}footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 3%;background:linear-gradient(90deg,#003a25,#075439,#003a25);border-top:3px solid #f5d16b;font-size:clamp(12px,1.1vw,17px)}footer strong{color:#ffe19a;font-style:italic;font-size:clamp(16px,2vw,30px);text-align:center}@media(min-width:1000px) and (max-height:850px){main{min-height:0;padding-top:clamp(220px,36vh,330px);padding-bottom:4vh}.card{min-height:220px;padding-top:40px}.symbol{width:76px}}@media(max-width:999px){main{background-size:auto 480px;background-color:#8d090c;background-position:center top;padding:330px 5% 35px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:55px 16px}.motto{display:none}.card{min-height:235px}footer{flex-wrap:wrap;justify-content:center}}@media(max-width:480px){header{gap:8px;padding:12px 8px}main{background-size:auto 300px;padding:245px 3% 24px}.cards{gap:43px 9px}.card{padding:36px 7px 10px;min-height:225px;border-radius:17px}.card h2{font-size:15px}.card p{font-size:12px}.action{font-size:12px;padding:8px 3px}footer{flex-direction:column;gap:8px}}@media(prefers-reduced-motion:reduce){.card{transition:none}}
-header h1,
-header p,
-.motto {
-    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ban Chỉ huy Quân sự phường Đồ Sơn</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #063d29;
+    color: white;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 10px 3%;
+    background: linear-gradient(120deg,#002c1d,#08603b,#00321f);
+    border-bottom: 3px solid #f5d16b;
+    box-shadow: 0 3px 15px #0006;
+    z-index: 2;
+}
+
+header img {
+    width: clamp(55px,7vw,100px);
+    height: auto;
+    flex-shrink: 0;
+}
+
+header div {
+    text-align: center;
 }
 
 header h1 {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: clamp(19px,2.65vw,43px);
+    margin: 0;
+    color: #ffe39a;
+    text-shadow: 0 2px 3px #000;
     font-weight: 800;
 }
 
 header p {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    margin: 7px 0 0;
+    font-size: clamp(11px,1.4vw,23px);
     font-weight: 700;
-}/* Hiển thị đầy đủ ảnh banner */
+}
+
+/* HÌNH NỀN CHÍNH */
+
+main {
+    position: relative;
+    flex: 1;
+    min-height: 580px;
+    background: url('background.webp') center top/100% 100% no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(240px,25vw,420px) 8.5% 5%;
+}
+
+/* KHẨU HIỆU */
+
+.motto {
+    position: absolute;
+    right: 10%;
+    top: 6%;
+    color: #a50000;
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: clamp(18px,2.3vw,37px);
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+    text-shadow: 1px 2px 3px white;
+    line-height: 1.3;
+}
+
+/* BỐN Ô CHỨC NĂNG */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+    width: 100%;
+}
+
 .card {
+    --tone: #08752c;
+    --img: url('chinhsach.webp');
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+
+    padding: 49px 12px 15px;
+    min-height: 300px;
+
+    border: 3px solid #ffe49a;
+    border-radius: 25px;
+
+    background-image: var(--img);
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-position: center;
+
+    box-shadow:
+        0 0 0 1px #d6a335,
+        0 0 16px #ffcf53,
+        0 8px 18px #0006,
+        inset 0 0 15px #fff4;
+
+    transition: transform .2s,box-shadow .2s;
 }
 
-/* Font chữ 4 ô chức năng */
+.blue {
+    --tone: #075bb5;
+    --img: url('lichhen.webp');
+}
+
+.orange {
+    --tone: #c57604;
+    --img: url('tutuong.webp');
+}
+
+.red {
+    --tone: #c01522;
+    --img: url('gopy.webp');
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px #fff0a0,0 12px 25px #0008;
+    outline: 2px solid white;
+}
+
+/* BIỂU TƯỢNG */
+
+.symbol {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%,-50%);
+
+    width: clamp(64px,7vw,105px);
+    aspect-ratio: 1;
+
+    border: 3px solid #ffe6a0;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 15%,#ffffff66,transparent 65%),
+        var(--tone);
+
+    display: grid;
+    place-items: center;
+
+    box-shadow:
+        0 0 14px #ffdf73,
+        inset 0 0 10px #fff5;
+
+    color: #ffe7a0;
+}
+
+.symbol svg {
+    width: 55%;
+    height: 55%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* TIÊU ĐỀ CHỨC NĂNG */
+
 .card h2 {
     font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: clamp(16px,1.65vw,27px);
     font-weight: 800;
+    line-height: 1.2;
+    margin: 8px 0 10px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px #0009;
 }
 
-/* Ẩn phần mô tả đã bỏ */
-.card p {
-    display: none;
-}
+/* NÚT BẤM */
 
-/* Nút bấm nổi bật trên ảnh */
 .action {
-    font-family: 'Be Vietnam Pro', Arial, sans-serif;
-    background: rgba(0, 0, 0, 0.65);
+    margin-top: auto;
+    border: 2px solid #ffe39a;
+    border-radius: 40px;
+    background: rgba(0,0,0,.65);
     backdrop-filter: blur(5px);
+    padding: 9px 12px;
+    width: 94%;
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
     font-weight: 700;
-}/* Khôi phục chiều cao 4 ô chức năng */
-.card {
-    min-height: 300px;
+    box-shadow: 0 0 9px #ffe39a88;
+    font-size: clamp(13px,1.25vw,19px);
 }
 
-/* Chiều cao trên máy tính */
-@media (min-width: 1000px) {
+/* CHÂN TRANG */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 3%;
+    background: linear-gradient(90deg,#003a25,#075439,#003a25);
+    border-top: 3px solid #f5d16b;
+    font-size: clamp(12px,1.1vw,17px);
+}
+
+footer strong {
+    color: #ffe19a;
+    font-style: italic;
+    font-size: clamp(16px,2vw,30px);
+    text-align: center;
+}
+
+/* MÁY TÍNH */
+
+@media (min-width:1000px) and (max-height:850px) {
+
+    main {
+        min-height: 0;
+        padding-top: clamp(220px,36vh,330px);
+        padding-bottom: 4vh;
+    }
+
     .card {
         min-height: 300px;
+        padding-top: 40px;
+    }
+
+    .symbol {
+        width: 76px;
     }
 }
 
-/* Chiều cao trên máy tính bảng */
-@media (max-width: 999px) {
+/* MÁY TÍNH BẢNG VÀ ĐIỆN THOẠI */
+
+@media (max-width:999px) {
+
+    main {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        background: linear-gradient(
+            180deg,
+            #8d090c,
+            #640008,
+            #a10b12
+        );
+
+        padding: 0 0 35px;
+    }
+
+    /* Ảnh nền hiển thị nguyên vẹn */
+    .mobile-background {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 55px 16px;
+        padding: 0 5%;
+        margin-top: 42px;
+    }
+
+    .motto {
+        display: none;
+    }
+
     .card {
         min-height: 280px;
     }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
 
-/* Chiều cao trên điện thoại */
-@media (max-width: 480px) {
+/* ĐIỆN THOẠI */
+
+@media (max-width:480px) {
+
+    header {
+        gap: 8px;
+        padding: 12px 8px;
+    }
+
+    header img {
+        width: 55px;
+    }
+
+    header h1 {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    header p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    main {
+        padding-bottom: 24px;
+    }
+
+    .cards {
+        gap: 43px 9px;
+        padding: 0 3%;
+        margin-top: 38px;
+    }
+
     .card {
+        padding: 36px 7px 10px;
         min-height: 260px;
+        border-radius: 17px;
     }
-}/* Khắc phục hình nền trên điện thoại và máy tính bảng */
-@media (max-width: 999px) {
-    main {
-        background-image: url('background.webp');
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
+
+    .symbol {
+        width: 60px;
+    }
+
+    .card h2 {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .action {
+        font-size: 12px;
+        padding: 8px 3px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
     }
 }
 
-@media (max-width: 480px) {
-    main {
-        background-image: url('background.webp');
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
+/* ẨN ẢNH NỀN RIÊNG TRÊN MÁY TÍNH */
+
+@media (min-width:1000px) {
+    .mobile-background {
+        display: none;
     }
-}</style></head><body><header><img src="logo.png" alt="Biểu trưng quân sự"><div><h1>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</h1><p>ĐỒNG HÀNH CÙNG LỰC LƯỢNG DÂN QUÂN – VÌ NHÂN DÂN PHỤC VỤ</p></div></header><main><div class="motto">Đồ Sơn<br>Đoàn kết – Sáng tạo<br>Phát triển</div><div class="cards">
-<a class="card " href="chinhsach.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1v15"/></svg></span><h2>Giải đáp<br>chế độ, chính sách</h2><p></p><span class="action">Tra cứu ngay ›</span></a>
-<a class="card blue" href="lichhen.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18m-13 5 3 3 5-5"/></svg></span><h2>Đăng ký<br>đặt lịch hẹn gặp</h2><p></p><span class="action">Đặt lịch hẹn ›</span></a>
-<a class="card orange" href="tutuong.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 22v-3a7 7 0 0 1 14 0v3M3 5a4 4 0 0 0 0 6M21 5a4 4 0 0 1 0 6"/></svg></span><h2>Nắm tình hình<br>tư tưởng</h2><p>                              </p><span class="action">Gửi thông tin ›</span></a>
-<a class="card red" href="gopy.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 8L22 6"/></svg></span><h2>Hòm thư<br>góp ý online</h2><p></p><span class="action">Gửi góp ý ›</span></a>
-</div></main><footer><span id="clock"></span><strong>Kỷ cương – Trách nhiệm – Hiệu quả</strong><span>Đồ Sơn · Hải Phòng</span></footer><script>function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});}tick();setInterval(tick,1000);</script></body></html>
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .card {
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <img src="logo.png" alt="Biểu trưng quân sự">
+
+    <div>
+        <h1>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</h1>
+
+        <p>
+            ĐỒNG HÀNH CÙNG LỰC LƯỢNG DÂN QUÂN – VÌ NHÂN DÂN PHỤC VỤ
+        </p>
+    </div>
+
+</header>
+
+<main>
+
+    <!-- Ảnh nền riêng cho điện thoại -->
+    <img class="mobile-background"
+         src="background.webp"
+         alt="Ban Chỉ huy Quân sự phường Đồ Sơn">
+
+    <div class="motto">
+        Đồ Sơn<br>
+        Đoàn kết – Sáng tạo<br>
+        Phát triển
+    </div>
+
+    <div class="cards">
+
+        <!-- GIẢI ĐÁP CHÍNH SÁCH -->
+
+        <a class="card" href="chinhsach.html">
+
+            <span class="symbol" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1v15"/>
+                </svg>
+
+            </span>
+
+            <h2>Giải đáp<br>chế độ, chính sách</h2>
+
+            <span class="action">Tra cứu ngay ›</span>
+
+        </a>
+
+        <!-- ĐĂNG KÝ LỊCH HẸN -->
+
+        <a class="card blue" href="lichhen.html">
+
+            <span class="symbol" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M7 2v6M17 2v6M3 10h18m-13 5 3 3 5-5"/>
+                </svg>
+
+            </span>
+
+            <h2>Đăng ký<br>đặt lịch hẹn gặp</h2>
+
+            <span class="action">Đặt lịch hẹn ›</span>
+
+        </a>
+
+        <!-- NẮM TÌNH HÌNH TƯ TƯỞNG -->
+
+        <a class="card orange" href="tutuong.html">
+
+            <span class="symbol" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5 22v-3a7 7 0 0 1 14 0v3M3 5a4 4 0 0 0 0 6M21 5a4 4 0 0 1 0 6"/>
+                </svg>
+
+            </span>
+
+            <h2>Nắm tình hình<br>tư tưởng</h2>
+
+            <span class="action">Gửi thông tin ›</span>
+
+        </a>
+
+        <!-- HÒM THƯ GÓP Ý -->
+
+        <a class="card red" href="gopy.html">
+
+            <span class="symbol" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m2 6 10 8L22 6"/>
+                </svg>
+
+            </span>
+
+            <h2>Hòm thư<br>góp ý online</h2>
+
+            <span class="action">Gửi góp ý ›</span>
+
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <span id="clock"></span>
+
+    <strong>Kỷ cương – Trách nhiệm – Hiệu quả</strong>
+
+    <span>Đồ Sơn · Hải Phòng</span>
+
+</footer>
+
+<script>
+
+function tick() {
+
+    document.getElementById('clock').textContent =
+        new Date().toLocaleString('vi-VN', {
+            timeZone: 'Asia/Ho_Chi_Minh',
+            weekday: 'long',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+</script>
+
+</body>
+</html>
