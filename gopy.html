@@ -1,0 +1,1609 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Góp ý, phản ánh - Ban CHQS phường Đồ Sơn</title>
+
+<style>
+:root {
+    --green: #07543e;
+    --dark: #00392b;
+    --gold: #f5d36b;
+    --light: #f3f7f5;
+    --border: #dce5e0;
+    --text: #20382e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,35,24,.78),rgba(0,35,24,.85)),
+        url('background.png') center center / cover fixed no-repeat;
+}
+
+button,input,select,textarea {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.header {
+    background: linear-gradient(110deg,#003b2b,#08654b);
+    border-bottom: 4px solid var(--gold);
+    color: white;
+    box-shadow: 0 5px 25px #0003;
+}
+
+.header-inner {
+    max-width: 1350px;
+    margin: auto;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.unit {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 36px;
+    color: var(--gold);
+    margin: 0 0 10px;
+}
+
+.slogan {
+    font-size: 16px;
+    font-style: italic;
+    color: #e0f2e9;
+}
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.home-btn:hover {
+    background: #ffe89e;
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin: 0 0 10px;
+    font-size: 27px;
+}
+
+.welcome p {
+    line-height: 1.7;
+    color: #e0ede5;
+    margin: 0;
+    max-width: 950px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0,1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar {
+    display: grid;
+    gap: 20px;
+}
+
+.side-card {
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 8px 30px #0002;
+}
+
+.side-card h3 {
+    margin: 0 0 20px;
+    font-size: 17px;
+    color: var(--green);
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 17px 14px;
+    margin-bottom: 12px;
+    background: #f0f5f2;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--green);
+    font-weight: bold;
+    text-align: left;
+    transition: .2s;
+}
+
+.nav-btn:last-child {
+    margin-bottom: 0;
+}
+
+.nav-btn.active {
+    background: linear-gradient(120deg,#07543e,#09845e);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 5px 15px #07543e30;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.process-item {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    margin-bottom: 23px;
+}
+
+.process-item:last-child {
+    margin-bottom: 0;
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    background: #e3f1e9;
+    border-radius: 50%;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.process-item strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.process-item p {
+    margin: 0;
+    font-size: 13px;
+    color: #68796f;
+    line-height: 1.6;
+}
+
+.notice {
+    background: linear-gradient(135deg,#fff9e6,#fffdf5);
+    border-left: 4px solid #d5ae39;
+}
+
+.notice p {
+    margin: 0;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.main-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px #0003;
+}
+
+.card-heading {
+    padding: 25px 30px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(120deg,#ffffff,#f0f7f3);
+}
+
+.card-heading h2 {
+    color: var(--green);
+    margin: 0 0 9px;
+    font-size: 23px;
+}
+
+.card-heading p {
+    margin: 0;
+    color: #6b7b72;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.form-body {
+    padding: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 21px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #c33b30;
+}
+
+.optional {
+    font-weight: normal;
+    color: #849088;
+    font-size: 12px;
+}
+
+input,select,textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d3dfd8;
+    border-radius: 9px;
+    outline: none;
+    background: #fcfdfc;
+    color: #233d31;
+    transition: .2s;
+}
+
+input:focus,select:focus,textarea:focus {
+    border-color: #16815c;
+    box-shadow: 0 0 0 3px #16815c12;
+    background: white;
+}
+
+textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.counter {
+    font-size: 12px;
+    text-align: right;
+    color: #829087;
+    margin-top: 7px;
+}
+
+.anonymous-box {
+    background: #edf6f0;
+    border: 1px solid #d4e7da;
+    border-radius: 11px;
+    padding: 17px;
+    margin-bottom: 25px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.check-label input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--green);
+}
+
+.anonymous-box p {
+    font-size: 13px;
+    color: #61766a;
+    line-height: 1.6;
+    margin: 8px 0 0 31px;
+}
+
+.privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #62756a;
+    margin: 22px 0;
+}
+
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 17px;
+    background: linear-gradient(120deg,#07543e,#0b865e);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 5px 15px #07543e25;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.1);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.message {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 9px;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.message.error {
+    color: #a12424;
+    background: #fff0f0;
+    border: 1px solid #f3cccc;
+}
+
+.message.success {
+    color: #07543e;
+    background: #eaf7ef;
+    border: 1px solid #c5e5d0;
+}
+
+.receipt {
+    border: 1px solid #b9ddc6;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+    background: #f0faf3;
+}
+
+.receipt h3 {
+    color: var(--green);
+    margin: 0 0 14px;
+}
+
+.receipt p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.code-box {
+    background: white;
+    border: 1px dashed #8dbb9c;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.copy-btn {
+    background: var(--green);
+    border: 0;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.lookup-info {
+    padding: 16px;
+    background: #eef5f0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.lookup-field {
+    margin-bottom: 22px;
+}
+
+.result-card {
+    margin-top: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.result-header {
+    background: #edf5ef;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-header h3 {
+    margin: 12px 0 0;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #fff0c7;
+    color: #8b6000;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.received {
+    background: #e1edff;
+    color: #225ca8;
+}
+
+.status.processing {
+    background: #f0e5ff;
+    color: #7442a5;
+}
+
+.status.completed {
+    background: #d9f3e1;
+    color: #167342;
+}
+
+.result-body {
+    padding: 22px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.detail-row span:first-child {
+    font-weight: bold;
+    color: #62756a;
+}
+
+.detail-row span:last-child {
+    overflow-wrap: anywhere;
+}
+
+.content-box {
+    background: #f6f8f7;
+    padding: 17px;
+    border-radius: 9px;
+    margin: 12px 0 22px;
+    line-height: 1.8;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reply-box {
+    border-left: 4px solid var(--green);
+    background: #edf8f0;
+}
+
+.result-body h4 {
+    margin: 22px 0 10px;
+    color: var(--green);
+}
+
+.footer {
+    text-align: center;
+    color: #d4e4db;
+    padding: 25px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .notice {
+        grid-column: 1 / -1;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .unit {
+        font-size: 15px;
+    }
+}
+
+@media(max-width: 600px) {
+    .header-inner {
+        padding: 20px 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .header-text {
+        min-width: 200px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .unit {
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 6px;
+    }
+
+    .slogan {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .home-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .welcome p {
+        font-size: 14px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .process-card {
+        display: none;
+    }
+
+    .side-card {
+        padding: 17px;
+    }
+
+    .card-heading {
+        padding: 20px;
+    }
+
+    .card-heading h2 {
+        font-size: 19px;
+    }
+
+    .form-body {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .detail-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+}
+ .mat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.mat-grid button{font:inherit;font-weight:bold;color:#07543e;background:#f0f6f2;border:1px solid #b9d1c2;border-radius:10px;padding:18px 8px;cursor:pointer}.mat-grid button[aria-pressed="true"]{background:#07543e;color:#f5d36b;border-color:#07543e}.mat-grid button:focus-visible{outline:3px solid #d5a72b}@media(max-width:600px){.mat-grid{grid-template-columns:1fr}.mat-grid button{padding:13px}}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+
+        <img src="logo.png"
+             class="logo"
+             alt="Logo Ban CHQS phường Đồ Sơn">
+
+        <div class="header-text">
+            <div class="unit">
+                BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN
+            </div>
+
+            <h1>GÓP Ý, PHẢN ÁNH</h1>
+
+            <div class="slogan">
+                Lắng nghe ý kiến – Vì Nhân dân phục vụ
+            </div>
+        </div>
+
+        <a href="index.html" class="home-btn">
+            ← Quay lại trang chủ
+        </a>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Kênh tiếp nhận ý kiến trực tuyến</h2>
+
+        <p>
+            Ban Chỉ huy Quân sự phường Đồ Sơn trân trọng
+            tiếp nhận các ý kiến đóng góp, phản ánh và kiến nghị
+            của Nhân dân, các cơ quan, tổ chức và cá nhân nhằm
+            nâng cao chất lượng công tác quốc phòng, quân sự
+            địa phương và phục vụ Nhân dân ngày càng tốt hơn.
+        </p>
+    </section>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="side-card">
+
+                <h3>CHỨC NĂNG</h3>
+
+                <button type="button"
+                        class="nav-btn active"
+                        id="navSend"
+                        onclick="showPage('send')">
+
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M22 2L7 17"/>
+                        <path d="M22 2L15 22L7 17L2 9L22 2Z"/>
+                    </svg>
+
+                    Gửi góp ý, phản ánh
+                </button>
+
+                <button type="button"
+                        class="nav-btn"
+                        id="navLookup"
+                        onclick="showPage('lookup')">
+
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <circle cx="10.5" cy="10.5" r="7"/>
+                        <path d="M16 16L22 22"/>
+                    </svg>
+
+                    Tra cứu kết quả
+                </button>
+
+            </div>
+
+            <div class="side-card process-card">
+
+                <h3>QUY TRÌNH TIẾP NHẬN</h3>
+
+                <div class="process-item">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Gửi ý kiến</strong>
+                        <p>Nhập nội dung góp ý, phản ánh.</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Tiếp nhận thông tin</strong>
+                        <p>Cán bộ kiểm tra nội dung gửi đến.</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Xem xét, xử lý</strong>
+                        <p>Nghiên cứu và giải quyết nội dung.</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Phản hồi kết quả</strong>
+                        <p>Tra cứu nội dung trả lời trực tuyến.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="side-card notice">
+
+                <h3>LƯU Ý</h3>
+
+                <p>
+                    Người gửi có thể lựa chọn gửi ý kiến
+                    ẩn danh. Vui lòng lưu lại mã tiếp nhận
+                    và mã tra cứu để xem kết quả phản hồi.
+                    Không gửi tài liệu mật hoặc thông tin
+                    cá nhân không cần thiết.
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- TRANG GUI GOP Y -->
+
+        <section class="main-card" id="sendPage">
+
+            <div class="card-heading">
+                <h2>GỬI GÓP Ý, PHẢN ÁNH</h2>
+
+                <p>
+                    Vui lòng điền nội dung bên dưới.
+                    Các trường có dấu (*) là bắt buộc.
+                </p>
+            </div>
+
+            <div class="form-body">
+
+                <form id="feedbackForm">
+
+                    <div class="anonymous-box">
+
+                        <label class="check-label">
+                            <input type="checkbox" id="anDanh">
+                            Gửi ý kiến ẩn danh
+                        </label>
+
+                        <p>
+                            Không cần cung cấp họ tên,
+                            số điện thoại và địa chỉ.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="personal-field">
+                            <label for="hoTen">
+                                Họ và tên
+                                <span class="optional">
+                                    (Không bắt buộc)
+                                </span>
+                            </label>
+
+                            <input id="hoTen"
+                                   maxlength="150"
+                                   autocomplete="name"
+                                   placeholder="Nhập họ và tên">
+                        </div>
+
+                        <div class="personal-field">
+                            <label for="soDienThoai">
+                                Số điện thoại
+                                <span class="optional">
+                                    (Không bắt buộc)
+                                </span>
+                            </label>
+
+                            <input id="soDienThoai"
+                                   type="tel"
+                                   maxlength="30"
+                                   autocomplete="tel"
+                                   placeholder="Nhập số điện thoại">
+                        </div>
+
+                        <div class="full personal-field">
+                            <label for="diaChi">
+                                Địa chỉ
+                                <span class="optional">
+                                    (Không bắt buộc)
+                                </span>
+                            </label>
+
+                            <input id="diaChi"
+                                   maxlength="300"
+                                   placeholder="Nhập địa chỉ liên hệ">
+                        </div>
+
+                        <div class="full">
+
+                            <label for="matCongTac">Mặt công tác <span class="required">*</span></label>
+<div class="mat-grid" id="matCards">
+<button type="button" data-mat="Tham mưu" aria-pressed="false">01 · THAM MƯU</button>
+<button type="button" data-mat="Chính trị" aria-pressed="false">02 · CHÍNH TRỊ</button>
+<button type="button" data-mat="Hậu cần - Kỹ thuật" aria-pressed="false">03 · HẬU CẦN - KỸ THUẬT</button>
+</div>
+<select id="matCongTac" required aria-label="Mặt công tác"><option value="">-- Chọn mặt công tác --</option><option>Tham mưu</option><option>Chính trị</option><option>Hậu cần - Kỹ thuật</option></select>
+</div><div class="full">
+<label for="linhVuc">Lĩnh vực chi tiết <span class="required">*</span></label>
+<select id="linhVuc" required><option value="">-- Chọn mặt công tác trước --</option></select>
+</div><div class="full">
+<label for="loaiYKien">Hình thức ý kiến <span class="required">*</span></label>
+<select id="loaiYKien" required><option value="">-- Chọn hình thức --</option><option>Góp ý</option><option>Phản ánh</option><option>Kiến nghị</option><option>Biểu dương</option></select>
+
+                        </div>
+
+                        <div class="full">
+
+                            <label for="tieuDe">
+                                Tiêu đề
+                                <span class="required">*</span>
+                            </label>
+
+                            <input id="tieuDe"
+                                   maxlength="200"
+                                   required
+                                   placeholder="Nhập tiêu đề góp ý, phản ánh">
+
+                        </div>
+
+                        <div class="full">
+
+                            <label for="noiDung">
+                                Nội dung góp ý, phản ánh
+                                <span class="required">*</span>
+                            </label>
+
+                            <textarea id="noiDung"
+                                      maxlength="10000"
+                                      required
+                                      placeholder="Nhập nội dung ý kiến, phản ánh hoặc kiến nghị của bạn..."></textarea>
+
+                            <div class="counter">
+                                <span id="charCount">0</span>/10000 ký tự
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="privacy">
+
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 22S3 18 3 10V5L12 2L21 5V10C21 18 12 22 12 22Z"/>
+                            <path d="M8 12L11 15L16 9"/>
+                        </svg>
+
+                        <span>
+                            Nội dung và thông tin liên hệ được gửi
+                            đến cán bộ có quyền tiếp nhận, xử lý.
+                            Thông tin không được hiển thị công khai
+                            trên trang góp ý.
+                        </span>
+
+                    </div>
+
+                    <button type="submit"
+                            class="submit-btn"
+                            id="sendBtn">
+
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M22 2L7 17"/>
+                            <path d="M22 2L15 22L7 17L2 9L22 2Z"/>
+                        </svg>
+
+                        <span id="sendBtnText">
+                            GỬI Ý KIẾN
+                        </span>
+
+                    </button>
+
+                    <div id="sendMessage"
+                         class="message"
+                         role="status"
+                         hidden></div>
+
+                </form>
+
+                <!-- PHIEU TIEP NHAN -->
+
+                <div class="receipt" id="receipt" hidden>
+
+                    <h3>✓ GỬI Ý KIẾN THÀNH CÔNG</h3>
+
+                    <p>
+                        Cảm ơn bạn đã gửi ý kiến đến
+                        Ban Chỉ huy Quân sự phường Đồ Sơn.
+                    </p>
+
+                    <label>Mã tiếp nhận</label>
+
+                    <div class="code-box" id="receiptMa"></div>
+
+                    <label>Mã tra cứu bảo mật</label>
+
+                    <div class="code-box" id="receiptToken"></div>
+
+                    <p>
+                        <strong>Trạng thái:</strong>
+                        Chờ tiếp nhận
+                    </p>
+
+                    <p>
+                        <strong>Quan trọng:</strong>
+                        Hãy lưu lại cả hai mã trên.
+                        Không chia sẻ mã tra cứu cho người khác.
+                    </p>
+
+                    <button type="button"
+                            class="copy-btn"
+                            onclick="copyReceipt()">
+                        Sao chép thông tin tiếp nhận
+                    </button>
+
+                    <button type="button"
+                            class="copy-btn"
+                            onclick="lookupReceipt()">
+                        Tra cứu kết quả
+                    </button>
+
+                    <div id="copyMessage"
+                         role="status"
+                         class="message"
+                         hidden></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRANG TRA CUU -->
+
+        <section class="main-card" id="lookupPage" hidden>
+
+            <div class="card-heading">
+
+                <h2>TRA CỨU KẾT QUẢ GIẢI ĐÁP</h2>
+
+                <p>
+                    Theo dõi tiến độ xử lý và nội dung phản hồi
+                    từ Ban Chỉ huy Quân sự phường Đồ Sơn.
+                </p>
+
+            </div>
+
+            <div class="form-body">
+
+                <div class="lookup-info">
+                    Nhập mã tiếp nhận và mã tra cứu bảo mật
+                    được cấp khi gửi ý kiến để kiểm tra kết quả.
+                </div>
+
+                <form id="lookupForm">
+
+                    <div class="lookup-field">
+
+                        <label for="maGopY">
+                            Mã tiếp nhận
+                            <span class="required">*</span>
+                        </label>
+
+                        <input id="maGopY"
+                               maxlength="100"
+                               required
+                               placeholder="Nhập mã tiếp nhận">
+
+                    </div>
+
+                    <div class="lookup-field">
+
+                        <label for="maTraCuu">
+                            Mã tra cứu bảo mật
+                            <span class="required">*</span>
+                        </label>
+
+                        <input id="maTraCuu"
+                               type="password"
+                               maxlength="150"
+                               autocomplete="off"
+                               required
+                               placeholder="Nhập mã tra cứu">
+
+                    </div>
+
+                    <button type="submit"
+                            class="submit-btn"
+                            id="lookupBtn">
+
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <circle cx="10.5" cy="10.5" r="7"/>
+                            <path d="M16 16L22 22"/>
+                        </svg>
+
+                        <span id="lookupBtnText">
+                            TRA CỨU KẾT QUẢ
+                        </span>
+
+                    </button>
+
+                </form>
+
+                <div id="lookupMessage"
+                     class="message"
+                     role="status"
+                     hidden></div>
+
+                <div id="lookupResult"
+                     class="result-card"
+                     hidden>
+
+                    <div class="result-header">
+
+                        <span class="status" id="resultStatus"></span>
+
+                        <h3 id="resultTitle"></h3>
+
+                    </div>
+
+                    <div class="result-body">
+
+                        <div class="detail-row">
+                            <span>Mã tiếp nhận</span>
+                            <span id="resultMa"></span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Ngày gửi</span>
+                            <span id="resultDate"></span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Loại ý kiến</span>
+                            <span id="resultType"></span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Ngày tiếp nhận</span>
+                            <span id="resultReceived"></span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Ngày trả lời</span>
+                            <span id="resultReplyDate"></span>
+                        </div>
+
+                        <h4>NỘI DUNG ĐÃ GỬI</h4>
+
+                        <div class="content-box"
+                             id="resultContent"></div>
+
+                        <h4>NỘI DUNG GIẢI ĐÁP</h4>
+
+                        <div class="content-box reply-box"
+                             id="resultReply"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <strong>
+        BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN
+    </strong>
+
+    <br>
+
+    Đoàn kết – Trách nhiệm – Tận tụy – Vì Nhân dân phục vụ
+
+</footer>
+
+<script>
+
+// =====================================================
+// KET NOI GOOGLE APPS SCRIPT
+// =====================================================
+
+const API_URL =
+    "https://script.google.com/macros/s/AKfycbxxVc74hgc9azol5TMEqrcgrh_ZkM_oz6ibvz3TPXZ-Fr5FOavxmp1-Jx4lnxAsDrsF/exec";
+
+const $ = id => document.getElementById(id);
+
+let lastReceipt = null;
+
+// =====================================================
+// CHUYEN CHUC NANG
+// =====================================================
+
+function showPage(page) {
+
+    $("sendPage").hidden = page !== "send";
+
+    $("lookupPage").hidden = page !== "lookup";
+
+    $("navSend").classList.toggle(
+        "active", page === "send"
+    );
+
+    $("navLookup").classList.toggle(
+        "active", page === "lookup"
+    );
+
+    if (window.innerWidth <= 900) {
+
+        $(page === "send" ? "sendPage" : "lookupPage")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    }
+}
+
+// =====================================================
+// GUI AN DANH
+// =====================================================
+
+$("anDanh").addEventListener("change", function() {
+
+    document.querySelectorAll(".personal-field")
+        .forEach(field => {
+
+            field.hidden = this.checked;
+
+            field.querySelectorAll("input")
+                .forEach(input => {
+
+                    input.disabled = this.checked;
+
+                    if (this.checked) {
+                        input.value = "";
+                    }
+
+                });
+
+        });
+
+});
+
+// =====================================================
+// DEM KY TU
+// =====================================================
+
+$("noiDung").addEventListener("input", function() {
+
+    $("charCount").textContent = this.value.length;
+
+});
+
+// =====================================================
+// HAM GOI API
+// =====================================================
+
+async function callAPI(data) {
+
+    const response = await fetch(API_URL, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+
+        body: JSON.stringify(data),
+
+        redirect: "follow",
+
+        credentials: "omit"
+
+    });
+
+    if (!response.ok) {
+
+        throw new Error("Không thể kết nối hệ thống.");
+
+    }
+
+    return await response.json();
+
+}
+
+// =====================================================
+// HIEN THI THONG BAO
+// =====================================================
+
+function showMessage(id, text, type) {
+
+    const element = $(id);
+
+    element.textContent = text;
+
+    element.className = "message " + type;
+
+    element.hidden = false;
+
+}
+
+// =====================================================
+// GUI GOP Y
+// =====================================================
+
+
+const LINH_VUC_V2 = {
+ "Tham mưu":["Nghĩa vụ quân sự","Dân quân tự vệ","Dự bị động viên","Huấn luyện","Quốc phòng, quân sự địa phương","Hành chính quân sự","Nội dung khác"],
+ "Chính trị":["Giáo dục chính trị, tư tưởng","Tuyên truyền, phổ biến pháp luật","Dân vận","Chế độ, chính sách","Thi đua, khen thưởng","Tác phong, thái độ phục vụ","Nội dung khác"],
+ "Hậu cần - Kỹ thuật":["Bảo đảm hậu cần","Quân nhu","Quân y","Doanh trại","Bảo đảm kỹ thuật","An toàn, vệ sinh lao động","Nội dung khác"]
+};
+function capNhatLinhVucV2(){
+ const mat=$("matCongTac").value;
+ const select=$("linhVuc");
+ select.replaceChildren(new Option(mat?"-- Chọn lĩnh vực --":"-- Chọn mặt công tác trước --",""));
+ (LINH_VUC_V2[mat]||[]).forEach(v=>select.add(new Option(v,v)));
+ document.querySelectorAll("[data-mat]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mat===mat)));
+}
+$("matCongTac").addEventListener("change",capNhatLinhVucV2);
+document.querySelectorAll("[data-mat]").forEach(b=>b.addEventListener("click",()=>{$("matCongTac").value=b.dataset.mat;capNhatLinhVucV2();}));
+
+$("feedbackForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    $("sendMessage").hidden = true;
+
+    const anDanh = $("anDanh").checked;
+
+    const data = {
+
+        action: "guiGopY",
+
+        anDanh: anDanh,
+
+        hoTen: anDanh ? "" : $("hoTen").value.trim(),
+
+        soDienThoai: anDanh
+            ? "" : $("soDienThoai").value.trim(),
+
+        diaChi: anDanh ? "" : $("diaChi").value.trim(),
+
+        loaiYKien: $("loaiYKien").value,
+        matCongTac: $("matCongTac").value,
+        linhVuc: $("linhVuc").value,
+        hinhThuc: $("loaiYKien").value,
+
+        tieuDe: $("tieuDe").value.trim(),
+
+        noiDung: $("noiDung").value.trim()
+
+    };
+
+    if (!data.tieuDe || !data.noiDung || !data.loaiYKien || !data.matCongTac || !data.linhVuc) {
+
+        showMessage(
+            "sendMessage",
+            "Vui lòng nhập đầy đủ nội dung bắt buộc.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    $("sendBtn").disabled = true;
+
+    $("sendBtnText").textContent = "ĐANG GỬI Ý KIẾN...";
+
+    try {
+
+        const result = await callAPI(data);
+
+        if (!result.success) {
+
+            showMessage(
+                "sendMessage",
+                result.message || "Không thể gửi ý kiến.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        lastReceipt = {
+
+            maGopY: result.maGopY,
+
+            maTraCuu: result.maTraCuu,
+
+            ngayGui: result.ngayGui
+
+        };
+
+        $("receiptMa").textContent = result.maGopY;
+
+        $("receiptToken").textContent = result.maTraCuu;
+
+        $("receipt").hidden = false;
+
+        $("copyMessage").hidden = true;
+
+        this.reset();
+        capNhatLinhVucV2();
+
+        $("anDanh").dispatchEvent(new Event("change"));
+
+        $("charCount").textContent = "0";
+
+        $("receipt").scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "center"
+
+        });
+
+    } catch (error) {
+
+        showMessage(
+            "sendMessage",
+            "Chưa xác nhận được kết quả gửi. Vui lòng kiểm tra kết nối trước khi gửi lại để tránh trùng ý kiến.",
+            "error"
+        );
+
+    } finally {
+
+        $("sendBtn").disabled = false;
+
+        $("sendBtnText").textContent = "GỬI Ý KIẾN";
+
+    }
+
+});
+
+// =====================================================
+// SAO CHEP PHIEU TIEP NHAN
+// =====================================================
+
+async function copyReceipt() {
+
+    if (!lastReceipt) return;
+
+    const text =
+
+        "BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN\n" +
+
+        "PHIẾU TIẾP NHẬN GÓP Ý\n\n" +
+
+        "Mã tiếp nhận: " + lastReceipt.maGopY + "\n" +
+
+        "Mã tra cứu: " + lastReceipt.maTraCuu + "\n" +
+
+        "Ngày gửi: " + (lastReceipt.ngayGui || "");
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        showMessage(
+            "copyMessage",
+            "Đã sao chép thông tin tiếp nhận.",
+            "success"
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "copyMessage",
+            "Vui lòng chọn và sao chép hai mã thủ công.",
+            "error"
+        );
+
+    }
+
+}
+
+function lookupReceipt() {
+
+    if (!lastReceipt) return;
+
+    $("maGopY").value = lastReceipt.maGopY;
+
+    $("maTraCuu").value = lastReceipt.maTraCuu;
+
+    showPage("lookup");
+
+    $("lookupForm").requestSubmit();
+
+}
+
+// =====================================================
+// TRA CUU KET QUA
+// =====================================================
+
+$("lookupForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    $("lookupMessage").hidden = true;
+
+    $("lookupResult").hidden = true;
+
+    $("lookupBtn").disabled = true;
+
+    $("lookupBtnText").textContent = "ĐANG TRA CỨU...";
+
+    try {
+
+        const result = await callAPI({
+
+            action: "traCuu",
+
+            maGopY: $("maGopY").value.trim(),
+
+            maTraCuu: $("maTraCuu").value.trim()
+
+        });
+
+        if (!result.success) {
+
+            showMessage(
+                "lookupMessage",
+                result.message || "Không tìm thấy thông tin.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const data = result.data;
+
+        $("resultMa").textContent = data.maGopY || "";
+
+        $("resultTitle").textContent = data.tieuDe || "";
+
+        $("resultDate").textContent = data.ngayGui || "";
+
+        $("resultType").textContent = [data.matCongTac || "Chưa phân loại", data.linhVuc, data.hinhThuc || data.loaiYKien].filter(Boolean).join(" · ");
+
+        $("resultReceived").textContent =
+            data.ngayTiepNhan || "Chưa tiếp nhận";
+
+        $("resultReplyDate").textContent =
+            data.ngayTraLoi || "Chưa trả lời";
+
+        $("resultContent").textContent = data.noiDung || "";
+
+        $("resultReply").textContent =
+
+            data.noiDungTraLoi ||
+
+            "Ý kiến đang chờ tiếp nhận hoặc xử lý. Vui lòng tra cứu lại sau.";
+
+        const status = $("resultStatus");
+
+        status.textContent = data.trangThai || "Chờ tiếp nhận";
+
+        status.className = "status";
+
+        if (data.trangThai === "Đã tiếp nhận") {
+
+            status.classList.add("received");
+
+        } else if (data.trangThai === "Đang xử lý") {
+
+            status.classList.add("processing");
+
+        } else if (data.trangThai === "Đã trả lời") {
+
+            status.classList.add("completed");
+
+        }
+
+        $("lookupResult").hidden = false;
+
+        $("lookupResult").scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "nearest"
+
+        });
+
+    } catch (error) {
+
+        showMessage(
+            "lookupMessage",
+            "Không thể kết nối hệ thống. Vui lòng thử lại.",
+            "error"
+        );
+
+    } finally {
+
+        $("lookupBtn").disabled = false;
+
+        $("lookupBtnText").textContent = "TRA CỨU KẾT QUẢ";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

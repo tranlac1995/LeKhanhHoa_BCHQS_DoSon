@@ -1,0 +1,565 @@
+﻿<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trợ lý Quân sự phường Đồ Sơn</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9f4f2;color:#153b42;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}button,input{font:inherit}button,a{cursor:pointer}button{border:0;font-weight:650}button:hover,a:hover{filter:brightness(1.08)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f2b932;outline-offset:2px}button:disabled{opacity:.55}header{height:190px;background:linear-gradient(90deg,#003b2b 0%,#075043 42%,transparent 75%),url('banner-doson.jpg') right center/auto 100% no-repeat,#064d42;color:white;position:relative;display:flex;align-items:center;padding:24px 32px;gap:20px;border-bottom:3px solid #e9bf50}.emblem{width:82px;height:82px;border:3px solid #f9d651;border-radius:50%;background:linear-gradient(145deg,#d92c24,#a50715);color:#ffe05a;display:grid;place-items:center;font-size:54px;box-shadow:0 0 0 5px #ffdc5522;flex-shrink:0}.brand{font-size:clamp(17px,2vw,31px);font-weight:850;line-height:1.2;text-shadow:0 2px 5px #002b26}.brand h1{font-size:clamp(20px,2.5vw,38px);color:#ffe058;margin:8px 0}.brand small{font-size:14px;font-weight:500;font-style:italic}.clock{position:absolute;right:16px;top:12px;background:#003c31dd;padding:7px 13px;border-radius:20px;font-size:12px}.shell{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:calc(100vh - 230px)}aside{background:linear-gradient(160deg,#075343,#00362f);padding:15px 11px;color:white;display:flex;flex-direction:column;gap:7px}.navitem{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 13px;border-radius:9px;background:#ffffff0a;color:white;text-decoration:none;border:1px solid #ffffff13;font-size:13px}.navitem.active{background:linear-gradient(110deg,#ffe27c,#e9a91d);color:#173b32}.navitem b{font-size:19px;width:23px;text-align:center}.sideart{width:100%;margin-top:auto;border-radius:10px;display:block}.main{padding:13px 15px 18px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi{border-radius:13px;color:white;padding:13px 15px;display:flex;gap:12px;align-items:center;min-height:100px;box-shadow:0 5px 12px #07504320;border:1px solid #ffffff80}.kpi .ico{font-size:35px}.kpi strong{font-size:29px;color:#fff177;display:block;line-height:1.2}.kpi small{font-size:10px;color:#ffffffdd}.green{background:linear-gradient(135deg,#0eb76a,#006c39)}.blue{background:linear-gradient(135deg,#13a9e8,#005da6)}.orange{background:linear-gradient(135deg,#ffb727,#c66a00)}.purple{background:linear-gradient(135deg,#b775e5,#66339d)}.work{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(260px,1fr);gap:12px;margin-top:14px}.assistant{display:grid;grid-template-columns: minmax(145px,34%) minmax(0,1fr);background:linear-gradient(135deg,#078d8c,#d6f5ef);border-radius:16px;padding:9px;min-height:480px;box-shadow:0 5px 15px #006c5020}.portrait{position:relative;overflow:hidden;border-radius:12px;background:#078d8c}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center;cursor:pointer;display:block}.status{position:absolute;bottom:10px;left:7px;right:7px;background:#003e3bdc;color:white;padding:8px;border-radius:9px;font-size:11px}.chat{background:#f4ffffe8;border:1px solid white;border-radius:13px;display:flex;flex-direction:column;min-width:0;overflow:hidden}.chathead{padding:13px 14px;border-bottom:1px solid #bde2df;display:flex;gap:10px;align-items:center}.chathead b{font-size:17px}.chathead small{display:block;font-size:11px}.bot{font-size:27px}.messages{height:215px;flex:1;min-height:160px;max-height:380px;overflow:auto;padding:12px}.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:4px 14px 14px 14px;background:#d7f0f9;margin-bottom:10px;font-size:13px}.msg.user{background:#08765d;color:white;margin-left:15%;border-radius:14px 4px 14px 14px}.msg a{color:#00684d}.composer{padding:10px}.suggest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:9px}.suggest button{background:#d9f0f1;color:#174c58;border-radius:20px;padding:7px 5px;font-size:11px}.composer form{display:flex;background:white;border:1px solid #9bcfd2;border-radius:11px;padding:5px;gap:4px}.composer input[type=text]{min-width:0;flex:1;border:0;padding:8px;background:transparent}.composer form button{background:#008b59;color:white;border-radius:8px;padding:8px 12px}.voice{display:flex;gap:5px;justify-content:center;margin-top:9px;flex-wrap:wrap}.voice button{color:white;border-radius:20px;padding:8px 12px;font-size:12px;background:#008d59}.voice button:nth-child(2){background:#d83c48}.voice button:nth-child(3){background:#007db9}.note{font-size:10px;color:#4c696b;margin-top:7px}.charts{display:grid;gap:12px;grid-template-rows:1fr 1fr}.panel{background:white;border:1px solid #b7ded5;border-radius:13px;overflow:hidden;box-shadow:0 4px 12px #064e3810}.panel h2{font-size:14px;margin:0;padding:10px 12px;background:linear-gradient(90deg,#006749,#12a36d);color:white}.chartbody{padding:12px;position:relative}.empty{font-size:12px;color:#607b7c;text-align:center;margin:5px 0}.bars{height:125px;display:flex;align-items:end;justify-content:space-around;background:repeating-linear-gradient(to top,#e3efee 0 1px,transparent 1px 30px);border-bottom:1px solid #c0d8d5}.bars span{font-size:10px;color:#607b7c;transform:translateY(18px)}.legend{font-size:11px;display:flex;justify-content:center;gap:10px;margin:0 0 6px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.donutrow{display:flex;gap:15px;align-items:center;justify-content:center}.donut{width:112px;height:112px;border:19px solid #e0eeeb;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:800;flex-shrink:0}.categories{font-size:11px;line-height:2}.quick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:14px}.quick button{background:linear-gradient(#fff,#e5f5f1);border:1px solid #a5d8ce;border-radius:12px;min-height:70px;color:#16473f;padding:9px 5px;box-shadow:0 4px 10px #005a3510;font-size:11px}.quick b{display:block;font-size:24px;color:#00885e}footer{background:#003c31;color:#ffe079;padding:10px;text-align:center;font-style:italic;border-top:2px solid #eac65b}dialog{border:1px solid #9bcfc3;border-radius:14px;padding:24px;max-width:min(520px,90vw);color:#153b42}dialog::backdrop{background:#00362f88}dialog button{background:#08795a;color:white;padding:9px 16px;border-radius:8px} @media(max-width:1150px){.shell{grid-template-columns:175px 1fr}.work{grid-template-columns:1fr}.charts{grid-template-columns:1fr 1fr;grid-template-rows:auto}.quick{grid-template-columns:repeat(4,1fr)}}@media(max-width:700px){header{height:160px;padding:14px;gap:10px}.emblem{width:48px;height:48px;font-size:32px}.clock{display:none}.shell{display:block}aside{flex-direction:row;overflow:auto}.navitem{white-space:nowrap}.sideart{display:none}.main{padding:9px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:9px;min-height:85px}.kpi .ico{font-size:22px}.assistant{grid-template-columns:1fr}.portrait{height:160px}.portrait img{object-fit:contain}.charts{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.brand small{font-size:11px}}
+</style></head><body><header><img src="logo.png" class="emblem" alt="Logo Ban Chỉ huy Quân sự phường Đồ Sơn" style="width:120px;height:120px;object-fit:contain;background:none;border:none;box-shadow:none;"><div class="brand">BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN<h1>TRỢ LÝ TƯ VẤN CHẾ ĐỘ, CHÍNH SÁCH</h1><small>Đồng hành cùng lực lượng Dân quân tự vệ – Vì Nhân dân phục vụ</small></div><div class="clock" id="clock"></div></header><div class="shell"><aside><a class="navitem active" id="home" href="index.html"><b>←</b>Quay lại trang chủ</a><button class="navitem" onclick="focusChat()"><b>◉</b>Tư vấn trực tuyến</button><button class="navitem" onclick="location.href='vanban.html'"><b>▤</b>Tra cứu văn bản</button><button class="navitem" onclick="catalog();focusChat()"><b>▥</b>Cơ sở dữ liệu chính sách</button><button class="navitem" onclick="focusChat()"><b>?</b>Hỏi đáp thường gặp</button><button class="navitem" onclick="info('Biểu mẫu, tài liệu')"><b>▧</b>Biểu mẫu, tài liệu</button><button class="navitem" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})"><b>▥</b>Thống kê, báo cáo</button><button class="navitem" onclick="info('Liên hệ hỗ trợ','Vui lòng liên hệ cán bộ phụ trách của đơn vị.')"><b>☎</b>Liên hệ hỗ trợ</button><img class="sideart" src="sidebar-doson.jpg" alt="Minh họa cờ Tổ quốc"></aside><main class="main"><section class="kpis" id="stats"><div class="kpi green"><div class="ico">◉</div><div>Lượt tư vấn trong tháng<strong>—</strong><small>Chưa kết nối thống kê</small></div></div><div class="kpi blue"><div class="ico">✓</div><div>Câu hỏi đã giải đáp trong tháng<strong>—</strong><small>Chưa kết nối thống kê</small></div></div><div class="kpi orange"><div class="ico">▦</div><div>Lượt tư vấn trong năm<strong>—</strong><small>Chưa kết nối thống kê</small></div></div><div class="kpi purple"><div class="ico">✪</div><div>Câu hỏi đã giải đáp trong năm<strong>—</strong><small>Chưa kết nối thống kê</small></div></div></section><div class="work"><section class="assistant" id="assistant"><div class="portrait"><img id="avatar" src="troly-doson.jpg" alt="Hình minh họa trợ lý ảo" tabindex="0"><span class="status">● Sẵn sàng</span></div><div class="chat"><div class="chathead"><span class="bot">🤖</span><div><b>Trợ lý Quân sự phường Đồ Sơn</b><small>Hỗ trợ tra cứu chế độ, chính sách và pháp luật</small></div></div><div id="messages" class="messages" aria-live="polite"></div><div class="composer"><div class="suggest"><button onclick="ask('Luật Nghĩa vụ quân sự')">⚖ Luật Nghĩa vụ quân sự</button><button onclick="ask('Chế độ dân quân tự vệ')">♟ Dân quân tự vệ</button><button onclick="ask('Chế độ phụ cấp, trợ cấp')">◈ Phụ cấp, trợ cấp</button><button onclick="ask('Chế độ huấn luyện')">▥ Huấn luyện</button><button onclick="ask('Chế độ bảo hiểm')">✚ Bảo hiểm</button><button onclick="focusChat()">… Chính sách khác</button></div><form id="form"><button type="button" onclick="listen()" aria-label="Micro">🎙</button><input type="text" id="q" maxlength="500" required placeholder="Nhập câu hỏi về chế độ, chính sách..."><button id="send">➤</button></form><div class="voice"><button onclick="newChat()">＋ Hội thoại mới</button><button onclick="copyAnswer()">Sao chép</button><button onclick="retryAnswer()">Trả lời lại</button><button onclick="listen()">🎙 Bắt đầu nói</button><button onclick="stopVoice()">■ Dừng</button><button onclick="speak(last)">🔊 Đọc lại</button></div><div class="note"><label><input type="checkbox" id="autoVoice" checked> Tự động đọc trả lời</label> · Không nhập dữ liệu cá nhân hoặc tài liệu mật.</div></div></div></section><div class="charts"><section class="panel"><h2>▥ Kết quả tư vấn, giải đáp theo thời gian</h2><div class="chartbody"><div class="legend"><span><i class="dot" style="background:#008ed5"></i>Lượt tư vấn</span><span><i class="dot" style="background:#0cb96c"></i>Đã giải đáp</span></div><div class="bars" id="months"></div><p class="empty" style="margin-top:24px">Chưa có dữ liệu thống kê từ máy chủ</p></div></section><section class="panel"><h2>◉ Nội dung đã tư vấn trong năm</h2><div class="chartbody"><div class="donutrow"><div class="donut">—</div><div class="categories">🟢 Nghĩa vụ quân sự<br>🔵 Dân quân tự vệ<br>🟠 Phụ cấp, trợ cấp<br>🟣 Huấn luyện<br>⚪ Chính sách khác</div></div><p class="empty">Chờ kết nối Google Sheets</p></div></section></div></div><div class="quick"><button onclick="catalog();focusChat()"><b>⚖</b>Tra cứu Luật, Nghị định</button><button onclick="info('Hướng dẫn thủ tục, hồ sơ','Tính năng sẽ cập nhật sau.')"><b>▣</b>Hướng dẫn thủ tục, hồ sơ</button><button onclick="info('Biểu mẫu tải về','Tính năng sẽ cập nhật sau.')"><b>↓</b>Biểu mẫu tải về</button><button onclick="location.href='vanban.html'"><b>▤</b>Văn bản mới cập nhật</button><button onclick="catalog();focusChat()"><b>▥</b>Cơ sở dữ liệu chính sách</button><button onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})"><b>▥</b>Thống kê kết quả</button><button onclick="location.href='index.html'"><b>⌂</b>Quay lại trang chủ</button></div></main></div><footer>Dân quân vững mạnh – Thế trận lòng dân vững chắc</footer><dialog id="notice"><h2 id="noticeTitle"></h2><p id="noticeText"></p><button onclick="document.getElementById('notice').close()">Đóng</button></dialog><script>
+
+// ==========================================
+// CAU HINH KET NOI APPS SCRIPT
+// ==========================================
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbycu9gAlWy7h61iTE7Agl6E6d7XLQAAKJS2jsAhIXDHiLplotAjQYMFcDvcPRR69cMO/exec";
+
+const HOME_URL = "index.html";
+
+const m = document.getElementById("messages");
+const q = document.getElementById("q");
+const send = document.getElementById("send");
+const avatar = document.getElementById("avatar");
+const statusBox = document.querySelector(".status");
+
+document.getElementById("home").href = HOME_URL;
+
+let last = "";
+let history = [];
+let lastQuestion = "", beforeLast = [];
+function newChat(){if(busy)return;stopVoice();history=[];last="";lastQuestion="";beforeLast=[];m.replaceChildren();add("Xin chào đồng chí! Đồng chí cần hỗ trợ nội dung gì?");q.focus();}
+async function copyAnswer(){if(!last)return;try{await navigator.clipboard.writeText(last);setStatus("Đã sao chép câu trả lời");}catch(e){setStatus("Không sao chép được; vui lòng chọn văn bản.");}}
+function retryAnswer(){if(busy||!lastQuestion)return;history=beforeLast.slice();ask(lastQuestion);}
+let rec = null;
+let busy = false;
+let autoRead = true;
+
+// ==========================================
+// TRANG THAI TRO LY
+// ==========================================
+
+function setStatus(text) {
+  statusBox.textContent = text;
+}
+
+// ==========================================
+// HIEN THI TIN NHAN
+// ==========================================
+
+function add(t, user = false, url = "") {
+
+  const d = document.createElement("div");
+
+  d.className = "msg" + (user ? " user" : "");
+  if(user) d.textContent=t; else {
+    String(t).split("\n").forEach((line,i)=>{if(i)d.append(document.createElement("br"));const heading=/^#{1,4}\s+/.test(line);line=line.replace(/^#{1,4}\s+/,"");const el=heading?document.createElement("strong"):document.createElement("span");line.split(/(\*\*[^*]+\*\*)/g).forEach(part=>{if(part.startsWith("**")&&part.endsWith("**")){const b=document.createElement("strong");b.textContent=part.slice(2,-2);el.append(b);}else el.append(document.createTextNode(part));});d.append(el);});
+  }
+
+  if (url && /^https:\/\/drive\.google\.com\//.test(url)) {
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "\n📄 Xem văn bản gốc";
+
+    d.appendChild(a);
+  }
+
+  m.appendChild(d);
+  m.scrollTop = m.scrollHeight;
+
+  return d;
+}
+
+// ==========================================
+// DOC CAU TRA LOI BANG GIONG NOI
+// ==========================================
+
+let voiceController = null;
+let voiceAudio = null;
+let voiceUrl = null;
+let voiceVersion = 0;
+
+function cancelAudio() {
+  voiceVersion++;
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if (voiceController) voiceController.abort();
+  voiceController = null;
+  if (voiceAudio) { voiceAudio.pause(); voiceAudio = null; }
+  if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+  voiceUrl = null;
+  avatar.style.filter = "";
+}
+
+function audioBlob(data, mime) {
+  const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+  if (!/audio\/(L16|pcm)/i.test(mime)) return new Blob([bytes], {type: mime});
+  const rate = Number((mime.match(/rate=(\d+)/i) || [])[1]) || 24000;
+  const header = new ArrayBuffer(44), v = new DataView(header);
+  const str = (offset, text) => [...text].forEach((c,i) => v.setUint8(offset+i,c.charCodeAt(0)));
+  str(0,"RIFF"); v.setUint32(4,36+bytes.length,true); str(8,"WAVE");
+  str(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true);
+  v.setUint16(22,1,true); v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); str(36,"data");
+  v.setUint32(40,bytes.length,true);
+  return new Blob([header,bytes],{type:"audio/wav"});
+}
+
+const voiceCache = new Map();
+const synth = window.speechSynthesis;
+let vietnameseVoices = [];
+function updateVoices(){
+  vietnameseVoices = synth ? synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)).sort((a,b)=>Number(b.localService)-Number(a.localService)) : [];
+}
+if(synth){updateVoices();synth.addEventListener('voiceschanged',updateVoices);}
+function voiceChunks(text,limit){
+  const words=text.split(/\s+/), out=[];let part='';
+  for(const word of words){if(part && part.length+word.length+1>limit){out.push(part);part='';}part+=(part?' ':'')+word;}
+  if(part)out.push(part);return out;
+}
+async function speak(t) {
+  if(!t)return;
+  cancelAudio();
+  const version=voiceVersion, controller=new AbortController();
+  voiceController=controller;
+  const signal=controller.signal;
+  const active=()=>version===voiceVersion&&!signal.aborted;
+  const text=String(t).replace(/https?:\/\/[^\s]+/g,'').replace(/[*#`|]/g,'').trim();
+  if(!text){cancelAudio();return;}
+  let remaining=text;
+  function speaking(){setStatus('🔊 Trợ lý đang trả lời...');avatar.style.filter='brightness(1.06)';}
+  async function getAudio(chunk){
+    if(voiceCache.has(chunk))return voiceCache.get(chunk);
+    const sub=new AbortController();const abort=()=>sub.abort();
+    signal.addEventListener('abort',abort,{once:true});if(signal.aborted)abort();
+    const timer=setTimeout(abort,45000);
+    try{
+      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'tts',text:chunk}),signal:sub.signal,redirect:'follow'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const result=await response.json();if(!result.audio)throw Error('Không có âm thanh');
+      const blob=audioBlob(result.audio,result.mimeType||'audio/L16;rate=24000');
+      if(active()){voiceCache.set(chunk,blob);while(voiceCache.size>16)voiceCache.delete(voiceCache.keys().next().value);}
+      return blob;
+    }finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
+  }
+  function play(blob){return new Promise((resolve,reject)=>{
+    if(!active()){reject(Error('Đã dừng'));return;}
+    const url=URL.createObjectURL(blob),audio=new Audio(url);voiceUrl=url;voiceAudio=audio;
+    const finish=err=>{signal.removeEventListener('abort',abort);audio.onended=audio.onerror=null;audio.pause();URL.revokeObjectURL(url);if(voiceAudio===audio){voiceAudio=null;voiceUrl=null;}err?reject(err):resolve();};
+    const abort=()=>finish(Error('Đã dừng'));signal.addEventListener('abort',abort,{once:true});audio.onended=()=>finish();audio.onerror=()=>finish(Error('Lỗi âm thanh'));speaking();audio.play().catch(finish);
+  });}
+  try{
+    updateVoices();
+    if(!vietnameseVoices.length&&synth){await new Promise(r=>setTimeout(r,200));updateVoices();}
+    if(!active())return;
+    if(vietnameseVoices.length){
+      const chunks=voiceChunks(text,220);
+      try{
+        for(let i=0;i<chunks.length;i++){
+          remaining=chunks.slice(i).join(' ');if(!active())return;
+          await new Promise((resolve,reject)=>{
+            const u=new SpeechSynthesisUtterance(chunks[i]);u.voice=vietnameseVoices[0];u.lang='vi-VN';u.rate=1;
+            const finish=err=>{clearTimeout(timer);signal.removeEventListener('abort',abort);u.onend=u.onerror=u.onstart=null;err?reject(err):resolve();};
+            const abort=()=>finish(Error('Đã dừng'));const timer=setTimeout(()=>finish(Error('Giọng đọc quá hạn')),60000);
+            signal.addEventListener('abort',abort,{once:true});u.onstart=speaking;u.onend=()=>finish();u.onerror=()=>finish(Error('Lỗi giọng thiết bị'));synth.speak(u);
+          });
+        }
+        if(active())setStatus('● Trợ lý • Sẵn sàng');return;
+      }catch(e){if(!active())return;synth.cancel();}
+    }
+    setStatus('⏳ Đang chuẩn bị giọng tiếng Việt...');
+    const chunks=voiceChunks(remaining,650);
+    const prepare=c=>getAudio(c).then(blob=>({blob}),error=>({error}));
+    let next=chunks.length?prepare(chunks[0]):null;
+    for(let i=0;i<chunks.length;i++){
+      const result=await next;if(!active())return;if(result.error)throw result.error;
+      next=i+1<chunks.length?prepare(chunks[i+1]):null;
+      await play(result.blob);
+    }
+    if(active())setStatus('● Trợ lý • Sẵn sàng');
+  }catch(e){if(active()){console.error(e);setStatus('● Không phát được giọng nói • Bấm Đọc lại để thử');}}
+  finally{if(version===voiceVersion)cancelAudio();}
+}
+
+document.getElementById('autoVoice').addEventListener('change',e=>{autoRead=e.target.checked;if(!autoRead){cancelAudio();setStatus(busy?'⏳ Đang xử lý câu hỏi...':'● Trợ lý • Sẵn sàng');}});
+
+// ==========================================
+// DUNG GIONG NOI
+// ==========================================
+
+function stopVoice() {
+  autoRead = false;
+
+  if (rec) {
+    rec.abort();
+    rec = null;
+  }
+
+  cancelAudio();
+
+  avatar.style.filter = "";
+
+  setStatus(
+    busy
+      ? "⏳ Đang xử lý câu hỏi..."
+      : "● Trợ lý ảo • Sẵn sàng"
+  );
+}
+
+// ==========================================
+// NHAN DIEN GIONG NOI TIENG VIET
+// ==========================================
+
+function listen() {
+
+  if (busy) return;
+
+  const R =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!R) {
+
+    add(
+      "Trình duyệt chưa hỗ trợ nhận diện giọng nói. " +
+      "Đồng chí vui lòng nhập câu hỏi."
+    );
+
+    return;
+  }
+
+  try {
+
+    stopVoice();
+
+    rec = new R();
+
+    rec.lang = "vi-VN";
+    rec.continuous = false;
+    rec.interimResults = false;
+
+    rec.onstart = () => {
+      setStatus("🎙 Đang lắng nghe đồng chí...");
+      avatar.style.filter = "brightness(1.08)";
+    };
+
+    rec.onresult = e => {
+
+      const text =
+        e.results[0][0].transcript;
+
+      ask(text);
+    };
+
+    rec.onerror = e => {
+
+      if (e.error !== "aborted") {
+
+        add(
+          "Không nhận được giọng nói. " +
+          "Vui lòng kiểm tra quyền micro."
+        );
+      }
+
+      avatar.style.filter = "";
+      setStatus("● Trợ lý ảo • Sẵn sàng");
+    };
+
+    rec.onend = () => {
+
+      avatar.style.filter = "";
+
+      if (!busy) {
+        setStatus("● Trợ lý ảo • Sẵn sàng");
+      }
+    };
+
+    rec.start();
+
+  } catch (e) {
+
+    add("Không thể bật micro.");
+  }
+}
+
+// ==========================================
+// HIEN THI CAC CAN CU PHAP LY
+// ==========================================
+
+function showCitations(citations) {
+
+  if (!Array.isArray(citations)) return;
+
+  citations.forEach((c, i) => {
+
+    if (!c.quote) { add("📄 " + (c.document || c.number), false, c.url); return; }
+    const text =
+
+      "📚 CĂN CỨ PHÁP LÝ " + (i + 1) +
+
+      "\nVăn bản: " +
+      (c.number || c.document || "") +
+
+      "\nĐiều khoản: " +
+      (c.article || "") +
+
+      "\nTrang PDF: " +
+      (c.page || "Chưa xác định") +
+
+      "\n\nĐoạn trích:\n" +
+      (c.quote || "");
+
+    const details=document.createElement("details");details.className="msg";const summary=document.createElement("summary");summary.textContent="Căn cứ pháp lý "+(i+1)+" – "+(c.number||c.document||"");details.append(summary);const content=document.createElement("div");content.textContent=text;details.append(content);if(/^https:\/\/drive\.google\.com\//.test(c.url||"")){const a=document.createElement("a");a.href=c.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Xem văn bản gốc";details.append(a);}m.append(details);
+  });
+}
+
+// ==========================================
+// GUI CAU HOI DEN GEMINI QUA APPS SCRIPT
+// ==========================================
+
+async function ask(t) {
+
+  t = String(t || "").trim();
+
+  if (!t || busy) return;
+
+  if (t.length > 500) {
+
+    add("Vui lòng nhập câu hỏi dưới 500 ký tự.");
+
+    return;
+  }
+
+  beforeLast=history.slice(); lastQuestion=t;
+  stopVoice();
+  autoRead = document.getElementById("autoVoice").checked;
+
+  add(t, true);
+
+  q.value = "";
+
+  busy = true;
+  send.disabled = true;
+  q.disabled = true;
+
+  setStatus("⏳ Đang xử lý câu hỏi...");
+
+  const loading = add(
+
+    "🔎 Trợ lý đang xử lý câu hỏi.\n" +
+    "Đồng chí vui lòng chờ trong giây lát..."
+
+  );
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    240000
+  );
+
+  try {
+
+    const response = await fetch(API_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+
+      body: JSON.stringify({
+
+        action: "ask",
+
+        question: t,
+        history: history.slice(-12)
+
+      }),
+
+      signal: controller.signal,
+
+      redirect: "follow"
+
+    });
+
+    if (!response.ok) {
+
+      throw new Error(
+        "HTTP " + response.status
+      );
+    }
+
+    const result = await response.json();
+    refreshStats();
+
+    loading.remove();
+
+    if (typeof result.answer !== "string") {
+      throw new Error("Du lieu khong hop le");
+    }
+
+    const intro = 'Tôi là trợ lý của đồng chí Lê Khánh Hòa - Ban Chỉ huy quân sự phường Đồ Sơn, xin trả lời như sau:';
+    const body = result.answer.replace(/^\s*NỘI DUNG AI TRA CỨU\s*-\s*CHƯA ĐƯỢC CÁN BỘ XÁC NHẬN\s*/i, "").trim();
+    last = (!result.success && !result.needsClarification) || body.startsWith(intro) ? body : intro + "\n\n" + body;
+    if (result.success || result.needsClarification) {
+      history.push({role:"user",text:t},{role:"assistant",text:body.replace(intro, "").trim().slice(0,1800)});
+      history = history.slice(-12);
+    }
+
+    add(last, false, result.url || "");
+
+    if (result.source && !(result.citations || []).length) {
+
+      add(
+        "📖 CĂN CỨ PHÁP LÝ\n\n" +
+        result.source
+      );
+    }
+
+    showCitations(result.citations);
+
+    if (result.needsConfirmation &&
+        result.matchedQuestion) {
+
+      const button =
+        document.createElement("button");
+
+      button.textContent =
+        "✓ Xác nhận câu hỏi";
+
+      button.onclick = () => {
+
+        button.disabled = true;
+
+        ask(result.matchedQuestion);
+      };
+
+      m.appendChild(button);
+    }
+
+    setStatus("● Tra cứu hoàn tất");
+
+    if (autoRead) speak(last);
+
+  } catch (error) {
+
+    loading.remove();
+
+    setStatus("● Trợ lý ảo • Sẵn sàng");
+
+    add(
+
+      error.name === "AbortError"
+
+      ? "Thời gian tra cứu quá lâu. " +
+        "Đồng chí vui lòng thử lại sau."
+
+      : "Không thể kết nối hệ thống tư vấn. " +
+        "Đồng chí vui lòng thử lại sau " +
+        "hoặc liên hệ cán bộ phụ trách."
+
+    );
+
+    console.error(error);
+
+  } finally {
+
+    clearTimeout(timer);
+
+    busy = false;
+    send.disabled = false;
+    q.disabled = false;
+
+    q.focus();
+
+    m.scrollTop = m.scrollHeight;
+  }
+}
+
+// ==========================================
+// TRA CUU VAN BAN
+// ==========================================
+
+function catalog() {
+
+  add(
+
+    "Đồng chí có thể nhập tên văn bản, " +
+    "số hiệu nghị định, thông tư hoặc " +
+    "nội dung chính sách cần tra cứu.\n\n" +
+
+    "Trợ lý sẽ tìm kiếm trong kho văn bản " +
+    "được cung cấp và gửi căn cứ liên quan."
+
+  );
+
+  q.focus();
+}
+
+// ==========================================
+// SU KIEN GIAO DIEN
+// ==========================================
+
+avatar.onclick = listen;
+
+avatar.onkeydown = e => {
+
+  if (e.key === "Enter" || e.key === " ") {
+
+    e.preventDefault();
+
+    listen();
+  }
+};
+
+document.getElementById("form").onsubmit = e => {
+
+  e.preventDefault();
+
+  ask(q.value);
+};
+
+// ==========================================
+// LOI CHAO BAN DAU
+// ==========================================
+
+add(
+
+  "Xin chào đồng chí!\n\n" +
+
+  "Tôi là trợ lý của đồng chí Lê Khánh Hòa - Ban Chỉ huy quân sự phường Đồ Sơn, hỗ trợ " +
+  "tra cứu chế độ, chính sách và các " +
+  "quy định pháp luật liên quan.\n\n" +
+
+  "Đồng chí có thể nhập câu hỏi hoặc " +
+  "bấm vào hình trợ lý để hỏi bằng giọng nói.\n\n" +
+
+  "Nội dung tư vấn cần được " +
+  "đối chiếu với văn bản gốc trước khi áp dụng."
+
+);
+
+setStatus("● Trợ lý ảo • Sẵn sàng");
+
+
+function focusChat(){document.getElementById('assistant').scrollIntoView({behavior:'smooth',block:'nearest'});q.focus();}
+function info(title,text){document.getElementById('noticeTitle').textContent=title;document.getElementById('noticeText').textContent=text||'Phân hệ này chưa được kết nối dữ liệu.';document.getElementById('notice').showModal();}
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'full',timeStyle:'medium'});}tick();setInterval(tick,1000);
+let statsSequence=0;
+async function refreshStats(){
+ const seq=++statsSequence;
+ const notes=document.querySelectorAll('.charts .empty');
+ try{
+ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'stats'}),signal:AbortSignal.timeout(30000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const d=await r.json(); if(!d.success||!Array.isArray(d.monthly)||d.monthly.length!==12||!d.categories)throw Error('Invalid stats');
+ if(seq!==statsSequence)return;
+ const keys=['monthAdvised','monthAnswered','yearAdvised','yearAnswered'];
+ if(keys.some(k=>!Number.isFinite(d[k])||d[k]<0))throw Error('Invalid counts');
+ document.querySelectorAll('.kpi').forEach((el,i)=>{el.querySelector('strong').textContent=d[keys[i]].toLocaleString('vi-VN');el.querySelector('small').textContent=i<2?'Tháng hiện tại':'Năm '+d.year;});
+ const bars=document.getElementById('months');bars.replaceChildren();
+ const max=Math.max(1,...d.monthly.flatMap(m=>[m.advised,m.answered]));
+ d.monthly.forEach(m=>{const g=document.createElement('div');g.style.cssText='flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;position:relative';g.title=`Tháng ${m.month}: ${m.advised} tư vấn, ${m.answered} giải đáp`;for(const [v,c] of [[m.advised,'#008ed5'],[m.answered,'#0cb96c']]){const b=document.createElement('div');b.style.cssText=`width:35%;height:${100*v/max}%;background:${c};border-radius:3px 3px 0 0`;g.append(b);}const label=document.createElement('span');label.style.cssText='position:absolute;bottom:0;left:50%;transform:translate(-50%,18px);font-size:9px';label.textContent='T'+m.month;g.append(label);bars.append(g);});
+ const donut=document.querySelector('.donut'), cats=document.querySelector('.categories');cats.replaceChildren();const colors=['#0cb96c','#008ed5','#ef9c24','#9654cc','#64748b','#e45d73'];let pos=0;const entries=Object.entries(d.categories).filter(([k,v])=>Number.isFinite(v)&&v>0);const total=entries.reduce((a,[k,v])=>a+v,0);const stops=[];entries.forEach(([k,v],i)=>{const c=colors[i%colors.length],end=pos+100*v/total;stops.push(`${c} ${pos}% ${end}%`);pos=end;const line=document.createElement('div');const dot=document.createElement('i');dot.className='dot';dot.style.background=c;line.append(dot,document.createTextNode(k+' · '+v));cats.append(line);});donut.style.border='0';donut.style.background=total?`radial-gradient(circle,white 0 45%,transparent 46%),conic-gradient(${stops.join(',')})`:'#e0eeeb';donut.textContent=total.toLocaleString('vi-VN');notes[0].textContent='Năm '+d.year+' · Di chuột lên cột để xem số liệu';notes[1].textContent=total?'Tổng lượt tư vấn trong năm':'Chưa phát sinh lượt tư vấn';
+ }catch(e){if(seq!==statsSequence)return;document.querySelectorAll('.kpi small').forEach(el=>el.textContent='Chưa cập nhật được');notes.forEach(el=>el.textContent='Không tải được thống kê. Vui lòng thử lại.');}
+}
+refreshStats();setInterval(()=>{if(!document.hidden&&!busy)refreshStats()},180000);
+</script></body></html>
