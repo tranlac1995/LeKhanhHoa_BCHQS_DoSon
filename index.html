@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&display=swap" rel="stylesheet">
 
+<meta name="theme-color" content="#063d29">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BCHQS Đồ Sơn">
 <style>
 
 * {
@@ -454,7 +459,29 @@ footer strong {
     ) !important;
     padding: 3px 4px !important;
     transform: translateY(-16px);
-}</style>
+}/* Làm tối nền phía sau tiêu đề 4 ô chức năng */
+.card h2 {
+    color: #FFED75 !important;
+    font-weight: 900 !important;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.85) 40%,
+        rgba(0, 0, 0, 0.55) 65%,
+        transparent 100%
+    ) !important;
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 8px #000,
+        0 0 15px rgba(0,0,0,0.9) !important;
+
+    padding: 8px 5px !important;
+}
+#installAppBtn{background:linear-gradient(#087342,#00351c);color:#ffe68a;border:2px solid #ffe18b;border-radius:30px;padding:12px 20px;font:800 14px 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer;box-shadow:0 0 9px #ffd45b66;white-space:nowrap}
+#installAppBtn[hidden]{display:none!important}
+</style>
 </head>
 
 <body>
@@ -573,6 +600,7 @@ footer strong {
 
     <strong>Kỷ cương – Trách nhiệm – Hiệu quả</strong>
 
+    <button id="installAppBtn" type="button">📲 CÀI ĐẶT ỨNG DỤNG</button>
     <span>Đồ Sơn · Hải Phòng</span>
 
 </footer>
@@ -601,5 +629,23 @@ setInterval(tick,1000);
 
 </script>
 
+<script>
+let installPrompt = null;
+let installedNow = false;
+const installBtn = document.getElementById('installAppBtn');
+const standaloneMode = matchMedia('(display-mode: standalone)');
+function updateInstallButton(){installBtn.hidden=installedNow||standaloneMode.matches||navigator.standalone===true;}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;updateInstallButton();});
+window.addEventListener('appinstalled',()=>{installedNow=true;installPrompt=null;updateInstallButton();});
+if(standaloneMode.addEventListener)standaloneMode.addEventListener('change',updateInstallButton);
+else if(standaloneMode.addListener)standaloneMode.addListener(updateInstallButton);
+updateInstallButton();
+installBtn.onclick=async()=>{
+ if(installPrompt){const prompt=installPrompt;installPrompt=null;installBtn.disabled=true;try{await prompt.prompt();await prompt.userChoice;return;}catch(e){}finally{installBtn.disabled=false;}}
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ alert(ios?'Mở bằng Safari → Chia sẻ → Thêm vào màn hình chính → Thêm.':'Mở menu Chrome hoặc Edge → Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Nếu chưa có tùy chọn, kiểm tra cấu hình PWA và tải lại trang.');
+};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+</script>
 </body>
 </html>
