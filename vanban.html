@@ -11,6 +11,44 @@ button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:w
 }
 .btn-delete:hover{
   background:#a31515!important;
+}/* NÚT TẢI VĂN BẢN LÊN */
+#upload{
+  background:linear-gradient(135deg,#fff176,#ffb300,#ff9100);
+  color:#00452f;
+  font-size:25px;
+  font-weight:900;
+  text-transform:uppercase;
+  padding:20px 35px;
+  border:3px solid #fff59d;
+  border-radius:16px;
+  cursor:pointer;
+  transition:all .3s;
+  animation:phatSang 1.5s infinite alternate;
+}
+
+@keyframes phatSang{
+  from{
+    box-shadow:0 0 10px #ffc107,
+               0 0 20px #ffb300;
+  }
+  to{
+    box-shadow:0 0 20px #ffeb3b,
+               0 0 35px #ffb300,
+               0 0 50px #ff9800;
+  }
+}
+
+#upload:hover{
+  transform:scale(1.06);
+  filter:brightness(1.12);
+}
+
+@media(max-width:768px){
+  #upload{
+    width:100%;
+    font-size:20px;
+    padding:18px 10px;
+  }
 }</style></head><body><header><h1>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</h1><p>KHO VĂN BẢN PHÁP LUẬT</p></header><main><nav><a href="index.html">← Quay lại trang chủ</a><a class="secondary" href="chinhsach.html">Trợ lý tư vấn chính sách</a></nav><section class="panel"><div class="top"><div><h2>Danh mục văn bản</h2><p id="count">Đang kết nối kho dữ liệu…</p></div><button id="upload">＋ Tải văn bản lên</button></div><input id="search" placeholder="Tìm theo tên hoặc số hiệu văn bản…" aria-label="Tìm kiếm văn bản"><div id="list" aria-live="polite">Đang tải dữ liệu…</div><button id="reload">Làm mới danh sách</button></section></main><footer>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</footer><dialog id="dlg"><h2>Tải văn bản lên</h2><form id="uploadForm"><label>Tên văn bản<input id="docName" required maxlength="300"></label><label>Số hiệu văn bản<input id="docNumber" maxlength="100"></label><p>Chỉ tải văn bản được phép công khai.</p><label>File PDF (tối đa 30 MB)<input id="pdfFile" type="file" accept="application/pdf,.pdf" required></label><label>Mật khẩu cán bộ<input id="password" type="password" required autocomplete="off"></label><p id="uploadStatus" role="status"></p><button id="submitUpload">Tải văn bản lên</button> <button type="button" id="close">Đóng</button></form></dialog><script>
 const API='https://script.google.com/macros/s/AKfycbwhjKvMYvcOABIRv6nXEdXHgNhexygejjzLMQ3VfHZOKN1Fk9K3n6T8z_owkHHygisdfA/exec';
 let docs=[];const $=id=>document.getElementById(id);
