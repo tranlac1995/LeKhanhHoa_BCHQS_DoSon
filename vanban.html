@@ -1,13 +1,260 @@
 ﻿<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kho văn bản | BCHQS phường Đồ Sơn</title><style>
 *{box-sizing:border-box}body{margin:0;background:#e9f4f2;color:#153b42;font:15px system-ui,Arial}header{background:linear-gradient(90deg,#034d37e8,#034d3766),url('banner-doson.jpg') center/cover;color:white;padding:32px 5%;min-height:160px}h1{font-size:clamp(20px,3vw,34px);margin:0}header p{color:#ffe18a;font-weight:bold;font-size:20px}main{max-width:1200px;margin:24px auto;padding:0 20px}nav{display:flex;gap:12px;flex-wrap:wrap}a,button{font:inherit;text-decoration:none;cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:#08774f;color:white;font-weight:600}a.secondary{background:#fff;color:#075c43;border:1px solid #b6d9cd}.panel{background:white;border:1px solid #c2ddd5;border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 5px 20px #124b3810}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{margin:0;color:#075c43}input{width:100%;padding:14px;border:1px solid #b6d9cd;border-radius:9px;font:inherit;margin:18px 0}.doc{display:flex;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid #e2eeea;flex-wrap:wrap}.pdf{background:#fce8e8;color:#a82d32;padding:15px;border-radius:10px;font-weight:bold}.info{flex:1;min-width:200px}.info small{display:block;color:#617a73;margin-top:6px}footer{text-align:center;padding:22px;color:#477067}dialog{border:0;border-radius:15px;max-width:460px;padding:25px}dialog::backdrop{background:#0007}
-button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap}</style></head><body><header><h1>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</h1><p>KHO VĂN BẢN PHÁP LUẬT</p></header><main><nav><a href="index.html">← Quay lại trang chủ</a><a class="secondary" href="chinhsach.html">Trợ lý tư vấn chính sách</a></nav><section class="panel"><div class="top"><div><h2>Danh mục văn bản</h2><p id="count">Đang kết nối kho dữ liệu…</p></div><button id="upload">＋ Tải văn bản lên</button></div><input id="search" placeholder="Tìm theo tên hoặc số hiệu văn bản…" aria-label="Tìm kiếm văn bản"><div id="list" aria-live="polite">Đang tải dữ liệu…</div><button id="reload">Làm mới danh sách</button></section></main><footer>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</footer><dialog id="dlg"><h2>Tải văn bản lên</h2><form id="uploadForm"><label>Tên văn bản<input id="docName" required maxlength="300"></label><label>Số hiệu văn bản<input id="docNumber" maxlength="100"></label><p>Chỉ tải văn bản được phép công khai.</p><label>File PDF (tối đa 10 MB)<input id="pdfFile" type="file" accept="application/pdf,.pdf" required></label><label>Mật khẩu cán bộ<input id="password" type="password" required autocomplete="off"></label><p id="uploadStatus" role="status"></p><button id="submitUpload">Tải văn bản lên</button> <button type="button" id="close">Đóng</button></form></dialog><script>
-const API='https://script.google.com/macros/s/AKfycbxlLnAAjVOpC3jD-h3cWN9lfIRfMpszk7uZUXVfZCtc6ED7TQ32d5tjxVxx-nQr-zFm7A/exec';
+button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn-edit{
+  background:#1769aa!important;
+}
+.btn-delete{
+  background:#c62828!important;
+}
+.btn-edit:hover{
+  background:#0d47a1!important;
+}
+.btn-delete:hover{
+  background:#a31515!important;
+}</style></head><body><header><h1>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</h1><p>KHO VĂN BẢN PHÁP LUẬT</p></header><main><nav><a href="index.html">← Quay lại trang chủ</a><a class="secondary" href="chinhsach.html">Trợ lý tư vấn chính sách</a></nav><section class="panel"><div class="top"><div><h2>Danh mục văn bản</h2><p id="count">Đang kết nối kho dữ liệu…</p></div><button id="upload">＋ Tải văn bản lên</button></div><input id="search" placeholder="Tìm theo tên hoặc số hiệu văn bản…" aria-label="Tìm kiếm văn bản"><div id="list" aria-live="polite">Đang tải dữ liệu…</div><button id="reload">Làm mới danh sách</button></section></main><footer>BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN</footer><dialog id="dlg"><h2>Tải văn bản lên</h2><form id="uploadForm"><label>Tên văn bản<input id="docName" required maxlength="300"></label><label>Số hiệu văn bản<input id="docNumber" maxlength="100"></label><p>Chỉ tải văn bản được phép công khai.</p><label>File PDF (tối đa 30 MB)<input id="pdfFile" type="file" accept="application/pdf,.pdf" required></label><label>Mật khẩu cán bộ<input id="password" type="password" required autocomplete="off"></label><p id="uploadStatus" role="status"></p><button id="submitUpload">Tải văn bản lên</button> <button type="button" id="close">Đóng</button></form></dialog><script>
+const API='https://script.google.com/macros/s/AKfycbwhjKvMYvcOABIRv6nXEdXHgNhexygejjzLMQ3VfHZOKN1Fk9K3n6T8z_owkHHygisdfA/exec';
 let docs=[];const $=id=>document.getElementById(id);
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 async function get(action,id){const u=new URL(API);u.searchParams.set('action',action);if(id)u.searchParams.set('id',id);const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('Lỗi kết nối');const j=await r.json();if(!j.success)throw Error(j.message||'Không thể truy xuất');return j;}
 async function pdf(d,view,b){const w=view?window.open('about:blank','_blank'):null;if(view&&!w){alert('Hãy cho phép cửa sổ bật lên hoặc chọn Tải PDF.');return;}if(w)w.opener=null;b.disabled=true;try{const j=await get('download',d.id);const raw=atob(j.base64);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));if(w)w.location.href=url;else{const a=document.createElement('a');a.href=url;a.download=j.fileName||'vanban.pdf';document.body.append(a);a.click();a.remove();}setTimeout(()=>URL.revokeObjectURL(url),300000);}catch(e){if(w)w.close();alert(e.message);}finally{b.disabled=false;}}
-function render(){const q=norm($('search').value);const rows=docs.filter(d=>norm(d.title+' '+d.number).includes(q));$('list').replaceChildren();if(!rows.length)$('list').textContent=docs.length?'Không tìm thấy văn bản.':'Kho văn bản chưa có dữ liệu.';for(const d of rows){const row=document.createElement('div');row.className='doc';const icon=document.createElement('span');icon.className='pdf';icon.textContent='PDF';const info=document.createElement('div');info.className='info';const title=document.createElement('strong');title.textContent=d.title;const meta=document.createElement('small');meta.textContent=[d.number?'Số hiệu: '+d.number:'',d.uploadedAt?'Ngày tải: '+d.uploadedAt:''].filter(Boolean).join(' • ');info.append(title,meta);const actions=document.createElement('div');actions.className='actions';for(const [label,view] of [['Xem PDF',true],['Tải PDF',false]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>pdf(d,view,b);actions.append(b);}row.append(icon,info,actions);$('list').append(row);}}
+function render(){const q=norm($('search').value);const rows=docs.filter(d=>norm(d.title+' '+d.number).includes(q));$('list').replaceChildren();if(!rows.length)$('list').textContent=docs.length?'Không tìm thấy văn bản.':'Kho văn bản chưa có dữ liệu.';for(const d of rows){const row=document.createElement('div');row.className='doc';const icon=document.createElement('span');icon.className='pdf';icon.textContent='PDF';const info=document.createElement('div');info.className='info';const title=document.createElement('strong');title.textContent=d.title;const meta=document.createElement('small');meta.textContent=[d.number?'Số hiệu: '+d.number:'',d.uploadedAt?'Ngày tải: '+d.uploadedAt:''].filter(Boolean).join(' • ');info.append(title,meta);const actions=document.createElement('div');actions.className='actions';for(const [label,view] of [['Xem PDF',true],['Tải PDF',false]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>pdf(d,view,b);actions.append(b);}const editBtn=document.createElement('button');
+editBtn.textContent='✎ Sửa';
+editBtn.className='btn-edit';
+editBtn.onclick=()=>suaVanBan(d);
+actions.append(editBtn);
+
+const deleteBtn=document.createElement('button');
+deleteBtn.textContent='✕ Xóa';
+deleteBtn.className='btn-delete';
+deleteBtn.onclick=()=>xoaVanBan(d);
+actions.append(deleteBtn);
+
+row.append(icon,info,actions);$('list').append(row);}}
 async function load(){ $('count').textContent='Đang kết nối…';try{const j=await get('list');if(!Array.isArray(j.documents))throw Error();docs=j.documents;$('count').textContent='Tổng số văn bản: '+docs.length;render();}catch{$('count').textContent='Chưa kết nối được kho văn bản';$('list').textContent='Kiểm tra quyền truy cập API và thử làm mới.';}}
 $('search').oninput=render;$('reload').onclick=load;$('upload').onclick=()=>{$('uploadStatus').textContent='';$('dlg').showModal();};$('close').onclick=()=>$('dlg').close();
-$('uploadForm').onsubmit=async e=>{e.preventDefault();const f=$('pdfFile').files[0];if(!f||f.size>10485760||!f.name.toLowerCase().endsWith('.pdf')){$('uploadStatus').textContent='Chọn PDF tối đa 10 MB.';return;} $('submitUpload').disabled=true;$('close').disabled=true;$('uploadStatus').textContent='Đang tải lên…';try{const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(f)});const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'upload',title:$('docName').value,number:$('docNumber').value,fileName:f.name,password:$('password').value,base64})});const j=await r.json();if(!j.success)throw Error(j.message||'Không tải được văn bản');$('uploadForm').reset();$('search').value='';$('uploadStatus').textContent='Tải văn bản lên thành công!';await load();}catch(e){$('uploadStatus').textContent=e.message;}finally{$('password').value='';$('submitUpload').disabled=false;$('close').disabled=false;}};load();
+$('uploadForm').onsubmit=async e=>{e.preventDefault();const f=$('pdfFile').files[0];if(!f||f.size>31457280||!f.name.toLowerCase().endsWith('.pdf')){$('uploadStatus').textContent='Chọn PDF tối đa 30 MB.';return;} $('submitUpload').disabled=true;$('close').disabled=true;$('uploadStatus').textContent='Đang tải lên…';try{const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(f)});const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'upload',title:$('docName').value,number:$('docNumber').value,fileName:f.name,password:$('password').value,base64})});const j=await docPhanHoi(r);if(!j.success)throw Error(j.message||'Không tải được văn bản');$('uploadForm').reset();$('search').value='';$('uploadStatus').textContent='Tải văn bản lên thành công!';await load();}catch(e){$('uploadStatus').textContent=e.message;}finally{$('password').value='';$('submitUpload').disabled=false;$('close').disabled=false;}};load();
+
+async function guiQuanTri(data){
+  const r=await fetch(API,{
+    method:'POST',
+    headers:{
+      'Content-Type':'text/plain;charset=utf-8'
+    },
+    body:JSON.stringify(data)
+  });
+
+  const j=await docPhanHoi(r);
+
+  if(!j.success){
+    throw Error(j.message||'Thao tác thất bại.');
+  }
+
+  return j;
+}
+
+function suaVanBan(d){
+
+  const dlg=document.createElement('dialog');
+
+  dlg.innerHTML=`
+    <h2>Sửa văn bản</h2>
+
+    <form>
+      <label>Tên văn bản
+        <input name="title" required maxlength="300">
+      </label>
+
+      <label>Số hiệu văn bản
+        <input name="number" maxlength="100">
+      </label>
+
+      <label>Thay thế file PDF (tối đa 30 MB)
+        <input name="file" type="file"
+          accept="application/pdf,.pdf">
+      </label>
+
+      <small>Không chọn file nếu muốn giữ PDF cũ.</small>
+
+      <p></p>
+
+      <label>Mật khẩu cán bộ
+        <input name="password" type="password"
+          required autocomplete="off">
+      </label>
+
+      <p class="status" role="status"></p>
+
+      <button type="submit">Lưu thay đổi</button>
+
+      <button type="button" class="cancel">
+        Đóng
+      </button>
+    </form>
+  `;
+
+  document.body.append(dlg);
+
+  const form=dlg.querySelector('form');
+  const status=dlg.querySelector('.status');
+  const save=dlg.querySelector('[type="submit"]');
+  const cancel=dlg.querySelector('.cancel');
+
+  form.elements.title.value=d.title||'';
+  form.elements.number.value=d.number||'';
+
+  cancel.onclick=()=>dlg.close();
+
+  dlg.addEventListener('cancel',e=>{
+    if(save.disabled)e.preventDefault();
+  });
+
+  dlg.addEventListener('close',()=>{
+    dlg.remove();
+  });
+
+  form.onsubmit=async e=>{
+    e.preventDefault();
+
+    save.disabled=true;
+    cancel.disabled=true;
+
+    status.textContent='Đang cập nhật văn bản...';
+
+    try{
+      const data={
+        action:'edit',
+        id:d.id,
+        title:form.elements.title.value,
+        number:form.elements.number.value,
+        password:form.elements.password.value
+      };
+
+      const f=form.elements.file.files[0];
+
+      if(f){
+
+        if(f.size>31457280 ||
+           !f.name.toLowerCase().endsWith('.pdf')){
+          throw Error('Chỉ chọn PDF tối đa 30 MB.');
+        }
+
+        data.fileName=f.name;
+
+        data.base64=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+
+          reader.onload=()=>{
+            resolve(reader.result.split(',')[1]);
+          };
+
+          reader.onerror=reject;
+          reader.readAsDataURL(f);
+        });
+      }
+
+      const j=await guiQuanTri(data);
+
+      alert(j.message);
+      dlg.close();
+      await load();
+
+    }catch(error){
+      status.textContent=error.message;
+
+    }finally{
+      form.elements.password.value='';
+      save.disabled=false;
+      cancel.disabled=false;
+    }
+  };
+
+  dlg.showModal();
+}
+
+function xoaVanBan(d){
+
+  const dlg=document.createElement('dialog');
+
+  dlg.innerHTML=`
+    <h2 style="color:#c62828">Xóa văn bản</h2>
+
+    <p>Bạn có chắc chắn muốn xóa văn bản:</p>
+
+    <strong class="document-name"></strong>
+
+    <form>
+      <label>Mật khẩu cán bộ
+        <input name="password" type="password"
+          required autocomplete="off">
+      </label>
+
+      <p class="status" role="status"></p>
+
+      <button type="submit" class="btn-delete">
+        Xác nhận xóa
+      </button>
+
+      <button type="button" class="cancel">
+        Hủy bỏ
+      </button>
+    </form>
+  `;
+
+  document.body.append(dlg);
+
+  dlg.querySelector('.document-name')
+    .textContent=d.title;
+
+  const form=dlg.querySelector('form');
+  const status=dlg.querySelector('.status');
+  const submit=dlg.querySelector('[type="submit"]');
+  const cancel=dlg.querySelector('.cancel');
+
+  cancel.onclick=()=>dlg.close();
+
+  dlg.addEventListener('cancel',e=>{
+    if(submit.disabled)e.preventDefault();
+  });
+
+  dlg.addEventListener('close',()=>{
+    dlg.remove();
+  });
+
+  form.onsubmit=async e=>{
+    e.preventDefault();
+
+    submit.disabled=true;
+    cancel.disabled=true;
+
+    status.textContent='Đang xóa văn bản...';
+
+    try{
+
+      const j=await guiQuanTri({
+        action:'delete',
+        id:d.id,
+        password:form.elements.password.value
+      });
+
+      alert(j.message);
+      dlg.close();
+      await load();
+
+    }catch(error){
+      status.textContent=error.message;
+
+    }finally{
+      form.elements.password.value='';
+      submit.disabled=false;
+      cancel.disabled=false;
+    }
+  };
+
+  dlg.showModal();
+}
+async function docPhanHoi(r){
+  const raw=await r.text();
+  if(!r.ok) throw Error('Máy chủ trả lỗi HTTP '+r.status);
+  try{return JSON.parse(raw);}catch(e){throw Error('API không trả JSON. Kiểm tra đường dẫn /exec và quyền triển khai Apps Script.');}
+}
 </script></body></html>
